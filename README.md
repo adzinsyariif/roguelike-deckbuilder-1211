@@ -59,6 +59,18 @@ rewards) and 5 roadside events with real choices.
 The four screenshots in `screenshots/` are real renders of this game in a browser:
 the road, a fight, a card reward, and the boss. The first by name is the cover.
 
+## Balance notes
+
+- A run is 12 rooms: 1 opening fight, then a mix of fights, elites, rests, shops,
+  events and a relic cache, ending in the boss at floor 12. Enemy HP grows with
+  depth (`+2` per 4 floors) and the boss sits at 92–98 HP.
+- The starter deck is 10 cards; a normal fight rewards 1 of 3 cards and 15–30 gold.
+  Card removal costs 75 gold at the market, so thinning the deck is a real decision.
+- There is no meta-progression between runs: every run starts from the same 10
+  cards. What carries over is the player's judgment, not the save file.
+- Known limits: keyboard play covers cards 1–7 and End Turn (E); the map itself is
+  click-only. Sound is synthesized blips with a mute toggle, not music.
+
 ## License
 
 MIT — see `LICENSE`.

@@ -91,6 +91,8 @@ export function availableNodes(run) {
 }
 
 export function advanceTo(run, node) {
+  // Walking the same room twice must not count twice.
+  if (node.done) return;
   node.done = true;
   run.currentNode = node.id;
   run.floor = node.col + 1;

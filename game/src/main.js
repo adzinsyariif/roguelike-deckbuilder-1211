@@ -40,6 +40,9 @@ function announce(msg) {
 }
 
 function render() {
+  // The victory/defeat screen is written to #app directly; a stray render must
+  // never wipe it.
+  if (screen === 'end') return;
   app.innerHTML = '';
   if (screen === 'title') {
     app.appendChild(ui.titleScreen(startRun, () => {}));
@@ -396,6 +399,17 @@ function showEvent(eventId) {
     btn.textContent = `${opt.label} — ${opt.hint}`;
     btn.addEventListener('click', () => {
       const outcome = opt.run(run);
+      if (outcome.disabled) {
+        // An option the traveller cannot afford (the trader's card): say so and
+        // let them pick another option instead of handing them a free card.
+        opts.innerHTML = `<p class="sub" style="font-size:16px">Not enough gold for that.</p>`;
+        const back = document.createElement('button');
+        back.className = 'btn primary';
+        back.textContent = 'Choose again';
+        back.addEventListener('click', () => { overlay.remove(); showEvent(eventId); });
+        opts.appendChild(back);
+        return;
+      }
       applyEventOutcome(outcome);
       opts.innerHTML = `<p class="sub" style="font-size:16px">${eventResultText(outcome)}</p>`;
       const cont = document.createElement('button');

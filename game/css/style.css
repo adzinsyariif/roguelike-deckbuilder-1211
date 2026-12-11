@@ -88,27 +88,36 @@ button { font-family: inherit; cursor: pointer; }
 .howto b { color: var(--ink); }
 
 /* ---------- map ---------- */
-.map-wrap { flex: 1; min-height: 0; position: relative; background:
+.map-wrap { flex: 1; min-height: 0; position: relative; display: flex; background:
   radial-gradient(ellipse at 50% 0%, #2c1e12 0%, var(--bg) 65%); }
-.map-wrap svg { width: 100%; height: 100%; display: block; }
+.map-wrap svg { flex: 1; min-width: 0; height: 100%; display: block; }
 .map-node { cursor: pointer; }
 .map-node circle.body { fill: #3a2a1c; stroke: #8a6a44; stroke-width: 2; }
 .map-node.available circle.body { fill: #7e3410; stroke: var(--ember2); stroke-width: 3; }
 .map-node.available:hover circle.body { fill: #a34a18; }
+.map-node:focus { outline: none; }
+.map-node:focus circle.body { stroke: #fff; stroke-width: 3; }
 .map-node.done circle.body { fill: #24401f; stroke: var(--green); }
 .map-node.current circle.body { fill: var(--ember); stroke: #fff; }
 .map-node text { fill: var(--ink); font-size: 15px; text-anchor: middle; pointer-events: none; }
 .map-node .lbl { fill: var(--ink-dim); font-size: 10px; letter-spacing: 1px; }
 .map-edge { stroke: #5a4028; stroke-width: 2; }
 .map-edge.taken { stroke: var(--ember); stroke-width: 3; }
-.map-side { position: absolute; top: 14px; right: 16px; width: 250px; background: rgba(20, 13, 8, .88);
+.map-side { flex: 0 0 250px; margin: 14px 16px 14px 0; align-self: flex-start; background: rgba(20, 13, 8, .88);
   border: 1px solid #5a4028; border-radius: 10px; padding: 12px 14px; font-size: 14px; line-height: 1.5; }
 .map-side h3 { margin: 0 0 6px; color: var(--ember2); font-size: 16px; }
 .map-side .row { display: flex; justify-content: space-between; padding: 2px 0; }
 .map-legend { position: absolute; left: 16px; bottom: 12px; font-size: 13px; color: var(--ink-dim); line-height: 1.7;
   background: rgba(20, 13, 8, .8); padding: 8px 12px; border-radius: 8px; border: 1px solid #4a3423; }
 
-/* ---------- combat ---------- */
+/* Narrow windows: stack the road panel under the map and let cards wrap. */
+@media (max-width: 900px) {
+  .map-wrap { flex-direction: column; overflow-y: auto; }
+  .map-wrap svg { min-height: 420px; }
+  .map-side { flex: 0 0 auto; margin: 0 16px 14px; }
+  .hand { flex-wrap: wrap; justify-content: center; }
+  .enemy-row { flex-wrap: wrap; }
+}
 .combat { flex: 1; display: flex; flex-direction: column; min-height: 0; }
 .enemy-row { flex: 1; display: flex; align-items: center; justify-content: center; gap: 34px; padding: 12px 20px 4px; min-height: 0; }
 .enemy {

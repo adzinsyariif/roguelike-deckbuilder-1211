@@ -160,6 +160,8 @@ export function cardDef(id) {
 // A playable instance: the definition plus upgrade state and a unique id.
 let nextUid = 1;
 export function makeCard(id, upgraded = false) {
+  const def = CARDS[id];
+  if (!def) throw new Error(`unknown card id: ${id}`);
   return { uid: nextUid++, id, upgraded };
 }
 

@@ -20,7 +20,7 @@ export const ENEMIES = {
     ],
   },
   brambleWolf: {
-    name: 'Bramble Wolf', art: '✕', hue: '#4a6a3a', hp: [28, 33],
+    name: 'Bramble Wolf', art: '✕', hue: '#4a6a3a', hp: [28, 33], thorns: 2,
     moves: [
       { kind: 'attack', dmg: 7, weight: 3 },
       { kind: 'weak', amount: 1, weight: 2 },
@@ -43,7 +43,7 @@ export const ENEMIES = {
     ],
   },
   ridgeTroll: {
-    name: 'Ridge Troll', art: '■', hue: '#6a5a4a', hp: [40, 46],
+    name: 'Ridge Troll', art: '■', hue: '#6a5a4a', hp: [40, 46], thorns: 1,
     moves: [
       { kind: 'block', amount: 9, weight: 2 },
       { kind: 'attack', dmg: 11, weight: 3 },

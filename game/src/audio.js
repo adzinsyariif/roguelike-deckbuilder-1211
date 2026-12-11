@@ -1,10 +1,13 @@
 // Tiny synthesized sound for Emberfall: WebAudio oscillator blips, no audio files,
 // no network. The context starts on the first user gesture; a mute toggle silences it.
+// All tones run through one master gain, so muting cuts even a tone already playing.
 let ctx = null;
+let master = null;
 let muted = false;
 
 export function toggleMute() {
   muted = !muted;
+  if (master) master.gain.value = muted ? 0 : 1;
   return muted;
 }
 
@@ -15,7 +18,12 @@ export function isMuted() {
 function ensure() {
   if (muted) return null;
   try {
-    if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)();
+    if (!ctx) {
+      ctx = new (window.AudioContext || window.webkitAudioContext)();
+      master = ctx.createGain();
+      master.gain.value = 1;
+      master.connect(ctx.destination);
+    }
     if (ctx.state === 'suspended') void ctx.resume();
     return ctx;
   } catch {
@@ -33,7 +41,7 @@ function tone(freq, dur, type, vol, when = 0) {
   osc.frequency.setValueAtTime(freq, t0);
   gain.gain.setValueAtTime(vol, t0);
   gain.gain.exponentialRampToValueAtTime(0.001, t0 + dur);
-  osc.connect(gain).connect(ac.destination);
+  osc.connect(gain).connect(master ?? ac.destination);
   osc.start(t0);
   osc.stop(t0 + dur);
 }

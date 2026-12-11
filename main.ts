@@ -34,10 +34,12 @@ const caps: DossierCaps = {
 };
 
 mkdirSync(out, { recursive: true });
-cpSync(join(here, 'game'), join(out, 'game'), { recursive: true });
+// Dereference: a symlink inside game/ or screenshots/ must land as the file it
+// points to, never as a link the gate would refuse.
+cpSync(join(here, 'game'), join(out, 'game'), { recursive: true, dereference: true });
 mkdirSync(join(out, 'screenshots'), { recursive: true });
 if (existsSync(join(here, 'screenshots'))) {
-  cpSync(join(here, 'screenshots'), join(out, 'screenshots'), { recursive: true });
+  cpSync(join(here, 'screenshots'), join(out, 'screenshots'), { recursive: true, dereference: true });
 }
 
 try {

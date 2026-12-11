@@ -154,7 +154,17 @@ export function mapScreen(run, available, onNode) {
       l.setAttribute('class', 'lbl');
       l.textContent = NODE_LABEL[n.kind];
       g.appendChild(c); g.appendChild(t); g.appendChild(l);
-      if (isAvailable) g.addEventListener('click', () => onNode(n));
+      if (isAvailable) {
+        // Map rooms are SVG groups, so give them keyboard access too: tab to a
+        // glowing room, press Enter or Space to walk there.
+        g.setAttribute('tabindex', '0');
+        g.setAttribute('role', 'button');
+        g.setAttribute('aria-label', `Walk to ${NODE_LABEL[n.kind]}`);
+        g.addEventListener('click', () => onNode(n));
+        g.addEventListener('keydown', (ev) => {
+          if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); onNode(n); }
+        });
+      }
       svg.appendChild(g);
     }
   }

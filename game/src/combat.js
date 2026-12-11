@@ -17,7 +17,7 @@ function makeEnemy(id, rng, level) {
   return {
     uid: nextEnemyUid++, id, name: def.name, art: def.art, hue: def.hue,
     hp, maxHp: hp, block: 0, strength: 0, vulnerable: 0, weak: 0, burn: 0,
-    thorns: 0, intent: null, alive: true, elite: !!def.elite, boss: !!def.boss,
+    thorns: def.thorns ?? 0, intent: null, alive: true, elite: !!def.elite, boss: !!def.boss,
   };
 }
 
@@ -172,12 +172,14 @@ function hitEnemy(combat, enemy, rawDmg, source) {
   combat.fx?.num(enemy, dmg, 'dmg');
   if (dmg > 0 && enemy.thorns > 0) {
     combat.log.push(`${enemy.name}'s thorns bite back.`);
+    // Reflect through hitPlayer so block absorbs it and a lethal bite ends the run.
+    hitPlayer(combat, enemy.thorns, enemy, true);
   }
   if (enemy.hp <= 0) killEnemy(combat, enemy);
   return dmg;
 }
 
-function hitPlayer(combat, rawDmg, sourceEnemy) {
+function hitPlayer(combat, rawDmg, sourceEnemy, fromThorns = false) {
   let dmg = rawDmg;
   if (combat.vulnerable > 0) dmg = Math.floor(dmg * 1.5);
   const absorbed = Math.min(combat.block, dmg);
@@ -186,8 +188,9 @@ function hitPlayer(combat, rawDmg, sourceEnemy) {
   combat.run.hp -= dmg;
   combat.fx?.num('player', dmg, 'dmg');
   if (dmg >= 8) combat.fx?.shake();
-  // Thorns reflect.
-  if (dmg > 0 && combat.thorns > 0 && sourceEnemy?.alive) {
+  // Thorns reflect — skipped when this hit itself came from thorns, so the
+  // two thorns can never bounce off each other forever.
+  if (dmg > 0 && combat.thorns > 0 && sourceEnemy?.alive && !fromThorns) {
     hitEnemy(combat, sourceEnemy, combat.thorns, 'thorns');
     combat.log.push(`Thorns reflect ${combat.thorns} damage.`);
   }
